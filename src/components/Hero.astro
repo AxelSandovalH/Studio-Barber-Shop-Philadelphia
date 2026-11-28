@@ -7,11 +7,6 @@ import fachada from '../assets/portada/fachada-la-joya.jpg';
 
 const idioma = idiomaDe(Astro.currentLocale);
 const T = textos(idioma);
-
-// La foto de la portada es la fachada de La Joya. Se busca por id y no por
-// posicion en el array: cuando cerro Brisas el indice 1 dejo de existir y el
-// texto alternativo se quedaba en "sucursal ".
-const fachadaDe = sucursales.find((sucursal) => sucursal.id === 'la-joya');
 ---
 
 {
@@ -42,7 +37,7 @@ const fachadaDe = sucursales.find((sucursal) => sucursal.id === 'la-joya');
   <div class="order-first lg:order-last">
     <Image
       src={fachada}
-      alt={`Fachada de ${negocio.nombre}, sucursal ${fachadaDe?.nombre ?? ''}`}
+      alt={`Fachada de ${negocio.nombre}`}
       widths={[420, 640, 840]}
       sizes="(max-width: 1023px) 100vw, 50vw"
       loading="eager"

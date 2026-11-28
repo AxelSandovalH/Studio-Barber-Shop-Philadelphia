@@ -363,7 +363,7 @@ export const negocio: Negocio = {
   ],
 };
 
-/** Horario del local, confirmado por el negocio. */
+/** Horario del local, confirmado por el negocio: 10:00 a 20:30, lunes a sabado. */
 const HORARIO_HABITUAL: FranjaHoraria[] = [
   {
     dias: { es: 'Lunes a sabado', en: 'Monday to Saturday' },
@@ -383,40 +383,40 @@ const HORARIO_HABITUAL: FranjaHoraria[] = [
 /**
  * Las sucursales abiertas. El orden es el que se ve en la web.
  *
- * Brisas cerro: la renta no se sostenia con el movimiento que tenia. Su ficha
- * sigue en el historial (mira este archivo antes del cierre) por si algun dia
- * se reabre, y las dos rutas que tenia estan redirigidas en astro.config.
+ * La Joya cerro: la renta no se sostenia con el movimiento que tenia y el
+ * negocio se concentra en Brisas, que es la que tiene la ficha de Google con
+ * resenas. Su entrada sigue en el historial por si algun dia se reabre, y sus
+ * dos rutas estan redirigidas en astro.config.
  *
  * El telefono sale de la biografia de Instagram, que lo da como
- * "Citas Sucursal La Joya & Leona Vicario".
+ * "Citas Brisas Terranova".
  */
 export const sucursales: Sucursal[] = [
   {
-    id: 'la-joya',
-    nombre: 'La Joya',
-    telefono: '+52 624 265 3269',
-    // TODO(datos-reales): confirmar que este numero recibe WhatsApp.
-    whatsapp: '526242653269',
+    id: 'brisas',
+    nombre: 'Brisas',
+    telefono: '+52 624 100 4975',
+    // Confirmado: el negocio responde "le paso WhatsApp 6241004975" en los
+    // comentarios de su propio Instagram.
+    whatsapp: '526241004975',
     direccion: {
-      calle: 'Los Paredones, manzana 8, lote 36-C',
-      colonia: 'Villas de La Joya',
+      calle: 'Carretera Cabo San Lucas - Todos los Santos 25-L 1, local 11',
+      colonia: 'Brisas del Pacifico',
       ciudad: 'Cabo San Lucas',
       region: 'B.C.S.',
-      codigoPostal: '23474',
+      codigoPostal: '23473',
       pais: 'Mexico',
       paisCodigo: 'MX',
       referencia: {
-        es: 'Al llegar a la esquina de Leona Vicario',
-        en: 'At the corner of Leona Vicario',
+        es: 'Sobre la carretera a Todos los Santos, en el local 11',
+        en: 'On the Todos Santos highway, unit 11',
       },
     },
-    // Se apunta por CID, el identificador de la ficha de Google, en vez de por
-    // busqueda de direccion: asi el mapa cae en el sitio exacto aunque el texto
-    // de la calle no coincida palabra por palabra con el de Google.
-    mapaUrl: 'https://maps.google.com/?cid=13981233976724700449',
-    mapaEmbedUrl: 'https://maps.google.com/maps?cid=13981233976724700449&output=embed',
-    // Confirmado por el negocio tras el cierre de Brisas: se queda el mismo
-    // horario que ya estaba puesto.
+    // TODO(datos-reales): copiado de la ficha de Google. Conviene repasarlo de
+    // vez en cuando: si la web dice 71 resenas y Google ya va por 120, la web
+    // esta vendiendo menos de lo que teneis.
+    valoracion: { puntuacion: 5, total: 77, consultado: '2026-09-01' },
+    // Horario publicado en Fresha.
     horarios: HORARIO_HABITUAL,
   },
 ];
