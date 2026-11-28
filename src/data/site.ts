@@ -363,7 +363,7 @@ export const negocio: Negocio = {
   ],
 };
 
-/** Horario del local, confirmado por el negocio: 10:00 a 20:30, lunes a sabado. */
+/** Horario del local, confirmado por el negocio. */
 const HORARIO_HABITUAL: FranjaHoraria[] = [
   {
     dias: { es: 'Lunes a sabado', en: 'Monday to Saturday' },
@@ -381,42 +381,54 @@ const HORARIO_HABITUAL: FranjaHoraria[] = [
 ];
 
 /**
- * Las sucursales abiertas. El orden es el que se ve en la web.
+ * El local, ahora uno solo.
  *
- * La Joya cerro: la renta no se sostenia con el movimiento que tenia y el
- * negocio se concentra en Brisas, que es la que tiene la ficha de Google con
- * resenas. Su entrada sigue en el historial por si algun dia se reabre, y sus
- * dos rutas estan redirigidas en astro.config.
+ * Brisas cerro y el negocio se concentro aqui. En Google no se cerro la ficha
+ * de Brisas y se dejo la de aqui: se hizo al reves, porque la de Brisas tenia
+ * 77 resenas y la de aqui solo cuatro. Lo que se hizo fue mover la ficha de
+ * Brisas a esta direccion y borrar la otra, asi que las resenas que hay abajo
+ * son las que acompanan a este local aunque se ganaran en el anterior.
  *
- * El telefono sale de la biografia de Instagram, que lo da como
- * "Citas Brisas Terranova".
+ * Por eso mismo el CID que tenia esta sucursal ya no vale: identificaba la
+ * ficha borrada. La entrada de Brisas sigue en el historial por si hace falta.
  */
 export const sucursales: Sucursal[] = [
   {
-    id: 'brisas',
-    nombre: 'Brisas',
-    telefono: '+52 624 100 4975',
-    // Confirmado: el negocio responde "le paso WhatsApp 6241004975" en los
-    // comentarios de su propio Instagram.
-    whatsapp: '526241004975',
+    id: 'la-joya',
+    nombre: 'La Joya',
+    // TODO(datos-reales): confirmar cual de los dos numeros queda ahora que
+    // solo hay un local. Este era el de aqui; el otro, +52 624 100 4975, es el
+    // de Juan Carlos y es el que figura en servicios privados. Si el que se
+    // queda es ese, hay que cambiarlo aqui tambien, y confirmar que recibe
+    // WhatsApp: es el boton principal del sitio.
+    telefono: '+52 624 265 3269',
+    whatsapp: '526242653269',
     direccion: {
-      calle: 'Carretera Cabo San Lucas - Todos los Santos 25-L 1, local 11',
-      colonia: 'Brisas del Pacifico',
+      calle: 'Los Paredones, manzana 8, lote 36-C',
+      colonia: 'Villas de La Joya',
       ciudad: 'Cabo San Lucas',
       region: 'B.C.S.',
-      codigoPostal: '23473',
+      codigoPostal: '23474',
       pais: 'Mexico',
       paisCodigo: 'MX',
       referencia: {
-        es: 'Sobre la carretera a Todos los Santos, en el local 11',
-        en: 'On the Todos Santos highway, unit 11',
+        es: 'Al llegar a la esquina de Leona Vicario',
+        en: 'At the corner of Leona Vicario',
       },
     },
-    // TODO(datos-reales): copiado de la ficha de Google. Conviene repasarlo de
-    // vez en cuando: si la web dice 71 resenas y Google ya va por 120, la web
-    // esta vendiendo menos de lo que teneis.
+    // Las resenas vienen de la ficha que estaba en Brisas y que se movio a
+    // esta direccion: son las mismas 77 de siempre, no otras nuevas.
+    //
+    // TODO(datos-reales): repasar la cifra cuando se asiente la mudanza. Un
+    // cambio de direccion en Google a veces se lleva resenas por delante, y
+    // declarar aqui mas de las que ensena la ficha es justo lo que penaliza.
     valoracion: { puntuacion: 5, total: 77, consultado: '2026-09-01' },
-    // Horario publicado en Fresha.
+    // TODO(datos-reales): el CID que habia aqui era el de la ficha que se
+    // borro, asi que se quita y el mapa cae en busqueda por direccion.
+    // Funciona, pero apunta peor: en cuanto este lista la ficha movida, sacar
+    // su CID del enlace que da Google y ponerlo.
+    //
+    // Confirmado por el negocio: 10:00 a 20:30 de lunes a sabado.
     horarios: HORARIO_HABITUAL,
   },
 ];
