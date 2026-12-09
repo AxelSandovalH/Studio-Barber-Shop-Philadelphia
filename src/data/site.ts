@@ -395,7 +395,10 @@ const HORARIO_HABITUAL: FranjaHoraria[] = [
 export const sucursales: Sucursal[] = [
   {
     id: 'la-joya',
-    nombre: 'La Joya',
+    // TODO(datos-reales): confirmar como se quiere que aparezca el nombre. El
+    // recibo de luz y la ficha de Google escriben "La Jolla"; la entrada vieja
+    // ponia "La Joya". No es un detalle: es como lo busca la gente.
+    nombre: 'Villas La Jolla',
     // TODO(datos-reales): confirmar cual de los dos numeros queda ahora que
     // solo hay un local. Este era el de aqui; el otro, +52 624 100 4975, es el
     // de Juan Carlos y es el que figura en servicios privados. Si el que se
@@ -403,17 +406,22 @@ export const sucursales: Sucursal[] = [
     // WhatsApp: es el boton principal del sitio.
     telefono: '+52 624 265 3269',
     whatsapp: '526242653269',
+    // La direccion sale del recibo de la luz del local, que es el documento
+    // mas fiable que hay de ella y ademas coincide con la ficha de Google. La
+    // que habia antes ("Los Paredones, lote 36-C") no cuadraba con ninguna de
+    // las dos: mismo fraccionamiento y misma manzana, pero otro lote y otras
+    // calles. Se queda la del recibo.
     direccion: {
-      calle: 'Los Paredones, manzana 8, lote 36-C',
-      colonia: 'Villas de La Joya',
+      calle: 'El Suazal esquina San Vicente, manzana 8, lote 17',
+      colonia: 'Villas La Jolla, Arcos del Sol',
       ciudad: 'Cabo San Lucas',
       region: 'B.C.S.',
       codigoPostal: '23474',
       pais: 'Mexico',
       paisCodigo: 'MX',
       referencia: {
-        es: 'Al llegar a la esquina de Leona Vicario',
-        en: 'At the corner of Leona Vicario',
+        es: 'En la esquina de El Suazal con San Vicente',
+        en: 'At the corner of El Suazal and San Vicente',
       },
     },
     // Las resenas vienen de la ficha que estaba en Brisas y que se movio a
